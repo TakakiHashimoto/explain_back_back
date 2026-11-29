@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Delete your account — Explain It Back</title>
+    <meta
+      name="description"
+      content="How to delete your Explain It Back account and all of its data, with or without the app."
+    />
+    <!-- The app icon. Copied to the site root by .github/workflows/pages.yml (not in git under site/). -->
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon.png" sizes="48x48" type="image/png" />
+    <!--
+    Account deletion page for Google Play's User Data policy (spec §16.4).
+    Its URL goes into Play Console → Data safety → "Delete account URL".
+    Before publishing, replace the two placeholders below:
+      - ACCOUNT_PORTAL_URL: Clerk production instance → Account Portal → user profile page (…/user)
+      - DEVELOPER_NAME: the developer name shown on the Google Play listing
+  -->
+    <style>
+      :root {
+        --bg: #fbfbf9;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --text-secondary: #334155;
+        --muted: #64748b;
+        --border: #e7e5df;
+        --divider: #f1efe9;
+        --primary: #3b5ee8;
+        --warning-soft: #fef3c7;
+        --warning-border: #fde68a;
+        --warning-text: #92400e;
+        --danger-text: #9f1239;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1115;
+          --surface: #171a21;
+          --text: #f1f5f9;
+          --text-secondary: #cbd5e1;
+          --muted: #94a3b8;
+          --border: #2a2f3a;
+          --divider: #222733;
+          --primary: #8ea2ff;
+          --warning-soft: #3a2a0a;
+          --warning-border: #6b4e12;
+          --warning-text: #fcd38a;
+          --danger-text: #fda4af;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.25;
+        margin: 0 0 12px;
+        letter-spacing: -0.5px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 12px 0 12px;
+      }
+      p {
+        margin: 0 0 12px;
+        color: var(--text-secondary);
+      }
+      a {
+        color: var(--primary);
+      }
+      .lead {
+        font-size: 17px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 4px 20px;
+      }
+      .warning {
+        background: var(--warning-soft);
+        border: 1px solid var(--warning-border);
+        border-radius: 16px;
+        padding: 16px 20px;
+        color: var(--warning-text);
+      }
+      .warning p {
+        color: var(--warning-text);
+        margin: 4px 0 0;
+      }
+      ol.steps {
+        padding-left: 20px;
+        margin: 0;
+      }
+      ol.steps li {
+        margin: 0 0 14px;
+      }
+      ul.items {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      ul.items li {
+        padding: 12px 0;
+        border-top: 1px solid var(--divider);
+      }
+      ul.items li:first-child {
+        border-top: 0;
+      }
+      .button {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      footer {
+        margin-top: 48px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Delete your Explain It Back account</h1>
+      <p class="lead">
+        You can delete your account and all of its data at any time, with or
+        without the app installed. Deletion is permanent and can’t be undone.
+      </p>
+
+      <div class="warning" role="note">
+        <strong>Have a Pro subscription? Cancel it first.</strong>
+        <p>
+          Payments are handled by Google Play, so deleting your account doesn’t
+          stop billing. Cancel in
+          <a href="https://play.google.com/store/account/subscriptions"
+            >Google Play → Subscriptions</a
+          >.
+        </p>
+      </div>
+
+      <h2>How to delete your account</h2>
+      <div class="card">
+        <ol class="steps" style="padding-top: 16px">
+          <li>
+            <strong>In the app:</strong> open Profile and tap
+            <em>Delete account</em>.
+          </li>
+          <li>
+            <strong>Without the app:</strong> sign in to your account page with
+            the same method you use in the app (Google or email), then choose
+            <em>Delete account</em>.
+            <br />
+
+            <!-- TODO: replace href-->
+            <a class="button" href="ACCOUNT_PORTAL_URL">Open my account page</a>
+          </li>
+        </ol>
+      </div>
+
+      <h2>What gets deleted</h2>
+      <p>
+        Everything linked to your account is deleted right away (within a few
+        minutes when you use the account page):
+      </p>
+      <div class="card">
+        <ul class="items">
+          <li>Explanations, their transcripts and analyses</li>
+          <li>Review questions, your answers and your review schedule</li>
+          <li>Usage history and review reminders</li>
+          <li>
+            Your subscription status on our side, and your notification settings
+          </li>
+          <li>
+            Your sign-in account (email address and connected Google account)
+          </li>
+        </ul>
+      </div>
+      <p style="margin-top: 12px">
+        We don’t keep any of this data after deletion. Audio recordings are
+        never stored. Google Play keeps its own record of your purchases under
+        its own policies.
+      </p>
+
+      <!-- TODO: decide developer name-->
+      <footer>Explain It Back · DEVELOPER_NAME</footer>
+    </main>
+  </body>
+</html>

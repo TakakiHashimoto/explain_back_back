@@ -1,0 +1,55 @@
+name: Public Pages
+
+# Publishes site/ (public pages such as the account deletion page, spec §16.4) to GitHub Pages.
+# Only main is published, so a page goes live after it has been reviewed and merged.
+# Setup (once, repo admin): Settings → Pages → Build and deployment → Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "apps/mobile/assets/icon-source/icon.svg"
+      - "apps/mobile/assets/images/favicon.png"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy site/ to GitHub Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # The favicon is the app icon, kept in one place (apps/mobile/assets).
+      - name: Copy the app icon as the favicon
+        run: |
+          cp apps/mobile/assets/icon-source/icon.svg site/favicon.svg
+          cp apps/mobile/assets/images/favicon.png site/favicon.png
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site/
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
