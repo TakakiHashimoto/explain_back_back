@@ -138,6 +138,7 @@ package.json
 | `DATABASE_URL` | 共有の dev DB | |
 | `OPENAI_API_KEY` ほか OpenAI の設定 | ローカルと同じ | |
 | `FAKE_AI_EVALUATION` | 設定しない（または `false`） | `NODE_ENV=production` で `true` にすると、起動時にエラーで止まる |
+| `TRANSCRIPTION_DRY_RUN` | `false`（小文字） | 設定しないと、`false` 以外の値と同じ扱いでドライランになる。文字起こしが偽の文になり、その文が採点されるので点数にも意味がなくなる |
 | `NOTIFICATION_DRY_RUN` | `true` | |
 | `ONESIGNAL_APP_ID` / `ONESIGNAL_REST_API_KEY` / `REVENUECAT_SECRET_API_KEY` | 設定する | アカウント削除（`DELETE /api/v1/me`）が RevenueCat と OneSignal のデータも消すため。ないと削除は必ず `502` になる |
 | `REVENUECAT_WEBHOOK_AUTH` | 必要になったら設定する | 設定すると、RevenueCat の webhook をトンネルなしで試せる |
