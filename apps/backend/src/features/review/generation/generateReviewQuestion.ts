@@ -1,4 +1,5 @@
 import { KnowledgeGap } from "../types.js";
+import { logAiUsage } from "../../../lib/ai/logAiUsage.js";
 import { openai } from "../../../lib/ai/openai.js";
 import { reviewQuestionInstructions } from "./reveiwQuestionInstructions.js";
 import { zodTextFormat } from "openai/helpers/zod.js";
@@ -16,6 +17,12 @@ export async function generateQuestion(gap: KnowledgeGap) {
     text: {
       format: zodTextFormat(QuestionSchema, "review_question"),
     },
+  });
+  // Logged before the status check: an incomplete response is still billed.
+  logAiUsage({
+    feature: "review_question_generation",
+    model: aiRes.model,
+    usage: aiRes.usage,
   });
   if (aiRes.status !== "completed" || !aiRes.output_parsed) {
     throw new Error("Review question generation failed");

@@ -1,4 +1,5 @@
 import { toFile } from "openai";
+import { logAiUsage } from "../../../lib/ai/logAiUsage.js";
 import { openai } from "../../../lib/ai/openai.js";
 import { DEFAULT_TRANSCRIPTION_MODEL } from "../explanation.const.js";
 
@@ -27,10 +28,11 @@ export async function transcribeAudio(input: TranscribeInput): Promise<string> {
     return `[dry run] This is a fake transcript of a ${Math.round(input.durationSec)}-second explanation about ${input.topic}.`;
   }
 
+  const model = process.env.TRANSCRIPTION_MODEL || DEFAULT_TRANSCRIPTION_MODEL;
   const result = await openai.audio.transcriptions.create(
     {
       file: await toFile(input.audio, input.fileName, { type: "audio/mp4" }),
-      model: process.env.TRANSCRIPTION_MODEL || DEFAULT_TRANSCRIPTION_MODEL,
+      model,
       // The app is English only (spec §4.1); fixing the language skips detection and avoids mistranscription.
       language: "en",
       // The topic name helps the model spell technical terms correctly.
@@ -40,6 +42,8 @@ export async function transcribeAudio(input: TranscribeInput): Promise<string> {
     // A retry would send the same audio again; let the user retry instead.
     { maxRetries: 0 },
   );
+  // The transcription response has no model field, so log the requested one.
+  logAiUsage({ feature: "transcription", model, usage: result.usage });
 
   return result.text.trim();
 }

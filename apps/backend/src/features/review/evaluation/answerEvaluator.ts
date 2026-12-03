@@ -1,4 +1,5 @@
 import { zodTextFormat } from "openai/helpers/zod.js";
+import { logAiUsage } from "../../../lib/ai/logAiUsage.js";
 import { openai } from "../../../lib/ai/openai.js";
 import { KnowledgeGap, ReviewEvaluation, ReviewQuestion } from "../types.js";
 import { reviewEvaluationInstruction } from "./reviewEvaluationInstructions.js";
@@ -30,6 +31,12 @@ export async function evaluateAnswer(
     text: {
       format: zodTextFormat(EvaluationSchema, "review_evaluation"),
     },
+  });
+  // Logged before the status check: an incomplete response is still billed.
+  logAiUsage({
+    feature: "review_answer_evaluation",
+    model: aiRes.model,
+    usage: aiRes.usage,
   });
   if (aiRes.status !== "completed" || !aiRes.output_parsed) {
     throw new Error("Review answer evaluation failed");

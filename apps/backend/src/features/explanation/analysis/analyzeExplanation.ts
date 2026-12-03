@@ -1,4 +1,5 @@
 import { zodTextFormat } from "openai/helpers/zod.js";
+import { logAiUsage } from "../../../lib/ai/logAiUsage.js";
 import { openai } from "../../../lib/ai/openai.js";
 import { AnalysisSchema, type AnalysisResult } from "./analysisSchema.js";
 
@@ -20,6 +21,12 @@ export async function analyzeExplanation(input: {
     instructions,
     input: JSON.stringify(input),
     text: { format: zodTextFormat(AnalysisSchema, "explanation_analysis") },
+  });
+  // Logged before the status check: an incomplete response is still billed.
+  logAiUsage({
+    feature: "explanation_analysis",
+    model: response.model,
+    usage: response.usage,
   });
 
   if (response.status !== "completed" || !response.output_parsed) {
