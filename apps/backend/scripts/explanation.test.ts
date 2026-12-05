@@ -48,6 +48,9 @@ mock.module("../src/features/usage/usage.service.js", () => ({
 }));
 
 const fakeTx = {
+  topic: {
+    upsert: async () => ({ id: "topic-1" }),
+  },
   explanation: {
     create: async ({ data }: { data: Record<string, unknown> }) => {
       savedRows.push(data);
@@ -238,6 +241,7 @@ describe("POST /api/v1/explanations", () => {
     expect(openaiCalls).toBe(0);
     expect(usageEvents).toEqual(["reserve", "succeeded"]);
     expect(savedRows).toHaveLength(1);
+    expect(savedRows[0]).toMatchObject({ topicId: "topic-1" });
     expect(body.analysis.scores.overall).toBe(72);
     expect(body.knowledgeGaps[0].severity).toBe(2);
     expect(body.reviewGeneration).toEqual({

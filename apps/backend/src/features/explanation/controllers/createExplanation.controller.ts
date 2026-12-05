@@ -80,10 +80,18 @@ export async function createExplanation(req: Request, res: Response) {
   // discarded after the request; only text and the validated analysis persist.
   const explanation = await prisma
     .$transaction(async (tx) => {
+      // One Topic row per (user, name) holds every session about it (spec §26).
+      const { id: topicId } = await tx.topic.upsert({
+        where: { userId_name: { userId, name: topic } },
+        create: { userId, name: topic },
+        update: {},
+        select: { id: true },
+      });
       const created = await tx.explanation.create({
         data: {
           userId,
           topic,
+          topicId,
           transcript,
           knowledgeGaps: {
             create: analysis.gaps.map(

@@ -39,7 +39,22 @@ model User {
   usageRecords UsageRecord[]
   entitlement  Entitlement?
   explanations Explanation[]
+  topics       Topic[]
   reviewReminders ReviewReminder[]
+}
+
+// One topic holds many explanation sessions (spec §26).
+model Topic {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  explanations Explanation[]
+
+  @@unique([userId, name])
 }
 
 model Entitlement {
@@ -68,13 +83,18 @@ model Explanation {
   id         String   @id @default(uuid())
   userId     String
   topic      String
+  // Nullable until every writer sets it; `topic` is then dropped (spec §26).
+  topicId    String?
   transcript String?  @db.Text
   createdAt  DateTime @default(now())
 
   user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Deleting a topic deletes its sessions (spec §32).
+  topicRef      Topic?         @relation(fields: [topicId], references: [id], onDelete: Cascade)
   knowledgeGaps KnowledgeGap[]
 
   @@index([userId, createdAt])
+  @@index([topicId])
 }
 
 model KnowledgeGap {

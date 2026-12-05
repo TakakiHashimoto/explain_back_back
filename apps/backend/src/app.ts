@@ -14,6 +14,7 @@ import reviewRouter from "./features/review/routes/review.router.js";
 import reviewQuestionRouter from "./features/review/routes/reviewQuestion.router.js";
 import dueReviewRouter from "./features/review/routes/dueReview.router.js";
 import explanationRouter from "./features/explanation/routes/explanation.routes.js";
+import topicRoutes from "./features/topics/routes/topics.routes.js";
 
 export const app = express();
 
@@ -42,6 +43,7 @@ app.use("/api/v1/review-questions", reviewRouter);
 app.use("/api/v1/knowledge-gaps", reviewQuestionRouter);
 app.use("/api/v1/reviews", dueReviewRouter);
 app.use("/api/v1/explanations", explanationRouter);
+app.use("/api/v1/topics", topicRoutes);
 
 // test endpoint
 if (process.env.NODE_ENV === "development") {
