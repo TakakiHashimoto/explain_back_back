@@ -1,5 +1,3 @@
-import { Text } from 'react-native';
+import TopicsScreen from '@/features/topics/screen/TopicsScreen';
 
-export default function TopicsScreen() {
-  return <Text>This is a placeholder screen.</Text>;
-}
+export default TopicsScreen;

@@ -6,7 +6,7 @@ import {
   useAudioRecorder,
   useAudioRecorderState,
 } from 'expo-audio';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { styled } from 'nativewind';
 import { useRef, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
@@ -80,7 +80,9 @@ async function ensureMicPermission(): Promise<boolean> {
 /** Records a spoken explanation, uploads it and shows the transcript (design "Record explanation"). */
 export default function RecordExplanationScreen() {
   const { getToken } = useAuth();
-  const [topic, setTopic] = useState('');
+  // Topics screen passes the topic to explain again; it is only the input's initial value.
+  const params = useLocalSearchParams<{ topic?: string }>();
+  const [topic, setTopic] = useState(params.topic ?? '');
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [retryingQuestions, setRetryingQuestions] = useState(false);
   // Guards against double taps sending the same recording twice (spec §59.11)

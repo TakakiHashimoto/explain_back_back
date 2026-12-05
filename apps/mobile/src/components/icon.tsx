@@ -20,6 +20,8 @@ const symbols = {
   review: { ios: 'arrow.triangle.2.circlepath', android: 'sync', web: 'sync' },
   progress: { ios: 'chart.line.uptrend.xyaxis', android: 'trending_up', web: 'trending_up' },
   profile: { ios: 'person.crop.circle', android: 'account_circle', web: 'account_circle' }, // TODO this is just a placeholder
+  add: { ios: 'plus', android: 'add', web: 'add' },
+  search: { ios: 'magnifyingglass', android: 'search', web: 'search' },
 } satisfies Record<string, SymbolViewProps['name']>;
 
 export function Icon({
