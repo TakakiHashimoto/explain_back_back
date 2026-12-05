@@ -7,6 +7,7 @@ The shared Supabase database uses this migration sequence:
 3. `20261015000000_add_learning_history_and_reviews`
 4. `20261024023811_add_review_reminders`
 5. `20261121210805_cascade_learning_history`
+6. `20261204120000_add_topic`
 
 The schema combines subscription and usage tracking with learning history.
 `User` retains its usage window, entitlement, and usage-record relations, and
@@ -14,6 +15,12 @@ owns explanations. Knowledge gaps and review data inherit ownership through
 the explanation relation. Every relation below `User` uses `onDelete: Cascade`
 (migration 5), so deleting a `User` row deletes all of that user's records
 (account deletion, spec §16).
+
+Migration 6 adds the `Topic` table (spec §26) and a nullable
+`Explanation.topicId` that cascades from `Topic` (spec §32). Its hand-written
+backfill creates one `Topic` per distinct `(userId, topic)` of the existing
+explanations and links them. `Explanation.topic` stays until every writer sets
+`topicId`; dropping it is a later migration.
 
 ## Recovery of the combined migration
 
